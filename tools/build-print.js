@@ -1,7 +1,6 @@
 // Builds the printed invitation card from print/card.html:
 //   print/valima-card-A5-print.pdf   (2 pages, 154 x 216 mm = A5 + 3 mm bleed, fonts embedded)
 //   print/valima-card-front.png / -back.png   (300 dpi previews)
-//   cards/valima-card-*.jpg                   (trimmed to A5, for sending as images)
 // Usage: node tools/build-print.js      (needs Playwright, Python 3 with the qrcode package)
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -62,16 +61,6 @@ const VARIANTS = [
     for (const [i, side] of sides) {
       const out = path.join(ROOT, 'print', `valima-card-${side}.png`);
       await pages.nth(i).screenshot({ path: out });
-      console.log('wrote', path.relative(ROOT, out));
-    }
-    // Images for sending (WhatsApp etc.): the A5 card as guests see it, without the 3 mm print bleed
-    fs.mkdirSync(path.join(ROOT, 'cards'), { recursive: true });
-    for (const [i, side] of sides) {
-      const r = await pages.nth(i).evaluate((el) => { const b = el.getBoundingClientRect(); return { x: b.x + scrollX, y: b.y + scrollY, w: b.width, h: b.height }; });
-      const bleed = (3 * 96) / 25.4;
-      const out = path.join(ROOT, 'cards', `valima-card-${side}.jpg`);
-      await shot.screenshot({ path: out, type: 'jpeg', quality: 92, fullPage: true,
-        clip: { x: r.x + bleed, y: r.y + bleed, width: r.w - 2 * bleed, height: r.h - 2 * bleed } });
       console.log('wrote', path.relative(ROOT, out));
     }
   }

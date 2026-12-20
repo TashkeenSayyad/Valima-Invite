@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valima invitation (image)</title>
+<!--
+  The whole invitation on one portrait image for sending on WhatsApp (1080 x 1920, rendered by
+  tools/build-whatsapp.js). Uses the website's own stylesheet and artwork: jaali background,
+  garland, marigold strings, lanterns and the Mughal arch.
+-->
+<style>
+@font-face { font-family: "Great Vibes"; src: url("../assets/fonts/GreatVibes-Regular.woff2"); }
+@font-face { font-family: "Alex Brush"; src: url("../assets/fonts/AlexBrush-Regular.woff2"); }
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond-Variable.woff2"); font-weight: 300 700; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond-Italic.woff2"); font-style: italic; }
+@font-face { font-family: "Amiri"; src: url("../assets/fonts/Amiri-Regular-arabic.woff2"); }
+</style>
+<link rel="stylesheet" href="../styles.css">
+<style>
+html, body { width: 540px; height: 960px; overflow: hidden; }
+body.still { background: var(--cream); }
+.still .inside { position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 253, 246, .96) 30%, rgba(253, 249, 239, .7) 75%), var(--jaali), var(--cream); }
+.still .garland-top { position: absolute; top: 0; left: 0; width: 100%; height: 48px; z-index: 3; }
+.still .arch { position: absolute; left: 26px; right: 26px; top: 74px; bottom: 24px; width: auto; margin: 0;
+  padding: 92px 18px 30px; border-radius: 50% 50% 10px 10px / 150px 150px 10px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.still .kairi-corner { width: 44px; height: 44px; bottom: 14px; }
+.still .kairi-corner.bl { left: 14px; } .still .kairi-corner.br { right: 14px; }
+
+.still .bismillah { font-size: 27px; line-height: 1.6; margin: 0; }
+.still .translation-line { font-size: 13px; margin: 0 auto; }
+.still .lead { font-size: 17.5px; line-height: 1.4; margin: 14px 0 0; }
+.still .inviters { margin: 10px 0 8px; }
+.still .inviters-pre { font-size: 11.5px; }
+.still .inviters-name { font-size: 18.5px; letter-spacing: .1em; white-space: nowrap; }
+.still .lead.second { margin: 0; }
+.still .title { font-size: 12px; letter-spacing: .26em; margin: 8px 0 0; }
+.still .couple { margin: 4px 0 0; }
+.still .couple .name { font-size: 62px; line-height: 1.12; }
+.still .amp-line { font-size: 19px; margin: -2px 0; }
+.still .parent { font-size: 11.5px; margin-top: 2px; }
+.still .parent em { font-size: 14.5px; }
+.still .sindhi-names { font-size: 31px; line-height: 1.5; margin-top: 4px; }
+.still .date-block { max-width: 380px; width: 100%; gap: 14px; margin: 6px auto 0; }
+.still .date-side { font-size: 12.5px; padding: 8px 0; }
+.still .date-main .month, .still .date-main .year { font-size: 11.5px; }
+.still .date-main .day { font-size: 58px; margin: 4px 0; }
+.still .times { font-family: var(--caps); font-weight: 600; font-size: 13.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-top: 10px; }
+.still .times b { color: var(--gold-deep); font-weight: 600; }
+.still .times i { font-style: normal; color: var(--gold); margin: 0 .5em; }
+.still .venue-kicker { font-family: var(--caps); font-weight: 600; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-deep); margin-top: 14px; }
+.still .venue-line { font-size: 22px; line-height: 1.25; margin: 2px 0 0; }
+.still .venue-sub { font-size: 13px; margin-top: 4px; }
+.still .inshallah { font-size: 15px; margin-top: 6px; }
+.still .link { font-family: var(--caps); font-weight: 600; font-size: 11px; letter-spacing: .08em; color: var(--gold-deep); margin-top: 12px; opacity: .85; }
+</style>
+</head>
+<body class="still">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{SPRITE}}</svg>
+
+<div class="inside">
+  <svg class="garland garland-top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland)"/></svg>
+  <div class="laris laris-left" aria-hidden="true">
+    <svg style="height:52%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+    <svg style="height:34%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+    <svg style="height:20%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+  </div>
+  <div class="laris laris-right" aria-hidden="true">
+    <svg style="height:20%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+    <svg style="height:34%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+    <svg style="height:52%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+  </div>
+  <div class="lamps" aria-hidden="true">
+    <div class="lamp" style="--x:9%;--len:90px;--d:0s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+    <div class="lamp" style="--x:19%;--len:40px;--d:-1.4s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+    <div class="lamp" style="--x:81%;--len:40px;--d:-.7s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+    <div class="lamp" style="--x:91%;--len:90px;--d:-2.1s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+  </div>
+
+  <div class="arch">
+    <svg class="finial" viewBox="0 0 60 60" aria-hidden="true"><use href="#finial"/></svg>
+    <svg class="kairi-corner bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#kairi"/></svg>
+    <svg class="kairi-corner br" viewBox="0 0 64 64" aria-hidden="true"><use href="#kairi"/></svg>
+
+    <p class="bismillah foil" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="translation-line">In the name of Allah, the Most Gracious, the Most Merciful</p>
+
+    <p class="lead">With the blessings of Allah <span class="sym">ﷻ</span> and the duas of our elders,</p>
+    <div class="inviters">
+      <p class="inviters-pre">Mr &amp; Mrs</p>
+      <p class="inviters-name">Jallal Hyder Shah Bukhari Syed</p>
+    </div>
+    <p class="lead second">request the pleasure of your company</p>
+    <p class="title">at the Valima of their son</p>
+
+    <div class="couple">
+      <p class="name script foil" data-n="1">Tashkeen</p>
+      <p class="amp-line"><span>with</span></p>
+      <p class="name script foil" data-n="2"><span class="cap-a">A</span>nusha</p>
+      <p class="parent"><em>daughter of</em> Barkat Ali Nizamani</p>
+    </div>
+    <p class="sd sindhi-names foil" lang="sd" dir="rtl">تاشقين ۽ انوشا</p>
+
+    <div class="date-block">
+      <div class="date-side">Tuesday</div>
+      <div class="date-main">
+        <span class="month">December</span>
+        <span class="day foil">29</span>
+        <span class="year">2026</span>
+      </div>
+      <div class="date-side">7:00 PM</div>
+    </div>
+    <p class="times">Guests <b>7:00 PM</b><i>✦</i>Dinner <b>9:00 PM</b></p>
+
+    <p class="venue-kicker">Venue</p>
+    <p class="venue-line">Zam Zam Diamond Banquet<br><span class="venue-sub">Shah Murad Road · Thatta</span></p>
+    <p class="inshallah">— Insha’Allah —</p>
+    <p class="link">tashkeensayyad.github.io/Valima-Invite</p>
+  </div>
+</div>
+</body>
+</html>

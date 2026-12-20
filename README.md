@@ -88,11 +88,17 @@ ffmpeg -framerate 30 -i frames/f%04d.jpg -i music-video.wav -vf format=yuv420p -
 
 Add a guest's name as a second argument (e.g. `"?to=Ahmed+Family"`) to record a personalised version.
 
+## Invitation as one image (WhatsApp)
+
+`cards/valima-invitation.jpg` (from Tashkeen's parents) and `cards/valima-invitation-bridal.jpg` (from Anusha's parents) hold the whole invitation on one 1080×1920 portrait image in the website's design: Bismillah, the parents' invitation, the names, date and times, venue and the link. Edit `cards/whatsapp.html` and rebuild both:
+
+```bash
+npm run whatsapp
+```
+
 ## Printed card
 
 `print/valima-card-A5-print.pdf` (Sindhi back) and `print/valima-card-A5-print-english.pdf` (English back) are print-ready, two-sided A5 card (148 × 210 mm) with 3 mm bleed on every side (page size 154 × 216 mm) and all fonts embedded: English on the front, Sindhi or English on the back with a QR code to the website. Previews: `print/valima-card-front.png`, `print/valima-card-back.png`, `print/valima-card-back-english.png` (300 dpi).
-
-For sending as pictures (WhatsApp etc.): `cards/valima-card-front.jpg`, `cards/valima-card-back.jpg` (Sindhi) and `cards/valima-card-back-english.jpg`, the same card trimmed to A5 without the print bleed (1748 × 2480 px).
 
 To rebuild after changes to `print/card.html`:
 
