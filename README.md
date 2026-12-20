@@ -52,6 +52,14 @@ In the repository settings, go to **Pages**, choose **Deploy from a branch**, se
 npm run bridal
 ```
 
+## Video reel (made for phones)
+
+`valima-reel.mp4` is a 42-second, 1080×1920 video composed for vertical viewing, not a recording of the website: eight scenes (Bismillah, monogram on the music's drop, the parents' invitation, the names, the photo, date and times, venue, dua and goodbye) with large text kept clear of the WhatsApp/Instagram controls, soft cross-fades, petals and lanterns, and *Lam Yati Nazeero Kafi Nazarin* as the soundtrack. Edit `video/reel.html` (timings are in seconds) and rebuild:
+
+```bash
+npm run reel
+```
+
 ## Video invitation
 
 `valima-invite.mp4` is a 17-second, 1080×1920 video of the palace doors opening and the invitation, ready for WhatsApp status or an Instagram reel, with the Sufi kalam *Lam Yati Nazeero Kafi Nazarin* as its soundtrack (timed so the rhythm comes in as the doors open).

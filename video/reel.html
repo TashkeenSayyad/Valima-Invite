@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valima reel</title>
+<!--
+  Vertical video (9:16) composed for phones, not a screen recording of the site.
+  Rendered frame by frame by tools/build-reel.js at 1080 x 1920, 30 fps.
+  Every element's timing is in seconds: data-in (enter), data-out (leave).
+  The music's rhythm drops at 3.5 s, where the monogram and petals arrive.
+-->
+<style>
+@font-face { font-family: "Great Vibes"; src: url("../assets/fonts/GreatVibes-Regular.woff2"); }
+@font-face { font-family: "Alex Brush"; src: url("../assets/fonts/AlexBrush-Regular.woff2"); }
+@font-face { font-family: "Cormorant"; src: url("../assets/fonts/CormorantGaramond-Variable.woff2"); font-weight: 300 700; }
+@font-face { font-family: "Cormorant"; src: url("../assets/fonts/CormorantGaramond-Italic.woff2"); font-style: italic; }
+@font-face { font-family: "Amiri"; src: url("../assets/fonts/Amiri-Regular-arabic.woff2"); }
+@font-face { font-family: "Lateef"; src: url("../assets/fonts/Lateef-SemiBold-arabic.woff2"); }
+
+:root {
+  --cream: #fbf4e2; --ivory: #fffdf6; --line: #e8d7ad;
+  --gold: #c49a3c; --gold-deep: #8f6a22; --gold-soft: #e2c271;
+  --ink: #3b2e1c; --muted: #6f604a;
+  --foil: linear-gradient(105deg, #5a3f0e 0%, #7d5a17 22%, #9a7228 38%, #c49a3c 47%, #94691f 58%, #6e4d14 74%, #8a6420 88%, #5a3f0e 100%);
+  --foil-light: linear-gradient(105deg, #8a6420 0%, #b8892e 25%, #e0bf6c 45%, #c49a3c 60%, #94691f 100%);
+  {{SITE_VARS}}
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: var(--cream); }
+body { font-family: "Cormorant", Georgia, serif; color: var(--ink); text-align: center; font-feature-settings: "lnum" 1; }
+
+/* ---------- Stage (stays for the whole video) ---------- */
+.stage { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 46%, rgba(255,253,246,.98) 30%, rgba(251,244,226,.55) 85%), var(--jaali), var(--cream); }
+.glow { position: absolute; left: 50%; top: 46%; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,238,190,.55), rgba(255,238,190,0) 65%); animation: breathe 8s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); opacity: .8; } }
+.frame { position: absolute; inset: 16px 14px; border: 2px solid var(--gold); }
+.frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold-soft); }
+.garland { position: absolute; top: 0; left: -10px; width: 560px; height: 48px; transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
+.ajrak { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: var(--ajrak-border) repeat-x center / auto 14px, #4f0c18; border-top: 1px solid var(--gold); }
+.lamp { position: absolute; top: 30px; width: 30px; transform-origin: 50% 0; animation: sway 5s ease-in-out infinite; }
+.lamp::before { content: ""; display: block; width: 1px; height: var(--len); margin: 0 auto; background: linear-gradient(var(--gold-soft), var(--gold)); }
+.lamp svg { display: block; width: 30px; height: 54px; position: relative; }
+.lamp::after { content: ""; position: absolute; left: 50%; top: calc(var(--len) + 28px); width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,214,120,.55), rgba(255,200,90,.15) 45%, transparent 70%); animation: flicker 3.2s ease-in-out infinite; }
+@keyframes sway { 0%,100% { transform: rotate(1.6deg); } 50% { transform: rotate(-1.6deg); } }
+@keyframes flicker { 0%,100% { opacity: .85; } 40% { opacity: 1; } 70% { opacity: .7; } }
+
+/* Gold specks drifting up (whole video) and petals (from the drop) */
+.speck { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: radial-gradient(circle, #fff6d6, #d4a63e 70%);
+  animation: rise-speck linear infinite both; }
+@keyframes rise-speck { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-1000px) translateX(var(--dx)); opacity: 0; } }
+.petal { position: absolute; top: -30px; width: 13px; height: 17px; border-radius: 80% 0 80% 0; animation: fall linear both; }
+@keyframes fall { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 8% { opacity: .95; } 100% { transform: translate(var(--dx), 1040px) rotate(var(--spin)); opacity: .7; } }
+
+/* ---------- Scenes ---------- */
+.scene { position: absolute; left: 34px; right: 34px; top: 150px; bottom: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+[data-in] { opacity: 0; }
+@keyframes in-rise { from { opacity: 0; transform: translateY(22px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes in-scale { from { opacity: 0; transform: scale(.82); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes in-left { from { opacity: 0; transform: translateX(-60px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes in-right { from { opacity: 0; transform: translateX(60px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes in-draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+@keyframes out-fade { from { opacity: 1; filter: blur(0); transform: none; } to { opacity: 0; filter: blur(6px); transform: translateY(-14px) scale(.98); } }
+@keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translateY(-10px); } }
+@keyframes halo { 0%,100% { filter: drop-shadow(0 0 0 rgba(226,194,113,0)); } 50% { filter: drop-shadow(0 0 18px rgba(226,194,113,.7)); } }
+
+.foil { background: var(--foil); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation-name: shimmer; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 2px 2px rgba(70,48,10,.25)); }
+.caps { font-weight: 600; letter-spacing: .26em; text-transform: uppercase; }
+.it { font-style: italic; color: var(--muted); }
+.rule { width: 210px; height: 1px; margin: 18px auto; position: relative; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--gold); transform: rotate(45deg); }
+
+/* Scene 1: Bismillah */
+.bism { font-family: "Amiri"; font-size: 56px; line-height: 1.7; color: var(--gold-deep); direction: rtl; }
+.bism-tr { font-size: 24px; margin-top: 6px; }
+/* Scene 2: monogram */
+.mono { width: 300px; height: 300px; }
+.kicker { font-size: 17px; color: var(--gold-deep); margin-top: 14px; }
+.sd-title { font-family: "Lateef"; font-size: 62px; line-height: 1.4; direction: rtl; color: var(--gold-deep); }
+/* Scene 3: parents */
+.blessing { font-size: 29px; line-height: 1.45; }
+.mr { font-size: 19px; color: var(--muted); margin-top: 26px; }
+.parents { font-size: 35px; line-height: 1.35; color: var(--gold-deep); letter-spacing: .14em; margin-top: 6px; }
+.request { font-size: 29px; line-height: 1.45; margin-top: 22px; }
+.ofson { font-size: 18px; color: var(--gold-deep); margin-top: 18px; }
+/* Scene 4: names */
+.name { font-family: "Great Vibes"; font-size: 112px; line-height: 1.15; padding: 0 .12em; }
+.cap-a { font-family: "Alex Brush"; }
+.with { font-size: 28px; color: var(--gold); display: flex; align-items: center; gap: 16px; margin: 2px 0; }
+.with::before, .with::after { content: ""; width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.daughter { font-size: 17px; color: var(--gold-deep); letter-spacing: .16em; margin-top: 2px; }
+.daughter em { display: block; font-size: 20px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.sd-names { font-family: "Lateef"; font-size: 56px; direction: rtl; margin-top: 18px; }
+/* Scene 5: photo */
+.photo { position: relative; width: 380px; padding: 8px; border-radius: 50% 50% 10px 10px / 34% 34% 10px 10px; background: var(--foil-light);
+  box-shadow: 0 0 0 6px #fffdf6, 0 0 0 7px var(--line), 0 30px 60px -28px rgba(110,80,30,.65); }
+.photo .clip { overflow: hidden; border-radius: 50% 50% 6px 6px / 33% 33% 6px 6px; }
+.photo img { display: block; width: 100%; height: auto; transform-origin: 50% 40%; }
+.photo-names { font-family: "Great Vibes"; font-size: 54px; margin-top: 18px; line-height: 1.2; padding: 0 .1em; }
+/* Scene 6: date */
+.day { font-size: 22px; color: var(--ink); letter-spacing: .4em; }
+.big29 { font-size: 200px; font-weight: 600; line-height: 1; margin: 4px 0; }
+.month { font-size: 26px; color: var(--gold-deep); letter-spacing: .34em; }
+.times { font-size: 22px; letter-spacing: .16em; line-height: 1.8; }
+.times b { color: var(--gold-deep); font-weight: 600; }
+/* Scene 7: venue */
+.pin svg { width: 58px; height: 104px; }
+.venue { font-size: 48px; font-weight: 600; line-height: 1.2; color: var(--ink); margin-top: 18px; letter-spacing: .02em; }
+.addr { font-size: 21px; color: var(--gold-deep); margin-top: 16px; }
+.insha { font-size: 26px; margin-top: 26px; color: var(--gold-deep); }
+/* Scene 8: dua and close */
+.dua { font-family: "Amiri"; font-size: 36px; line-height: 1.9; color: var(--gold-deep); direction: rtl; }
+.dua-tr { font-size: 24px; line-height: 1.5; margin-top: 8px; }
+.love { font-family: "Great Vibes"; font-size: 64px; margin-top: 30px; line-height: 1.2; padding: 0 .1em; }
+.from { font-size: 16px; color: var(--gold-deep); margin-top: 8px; }
+.link { font-size: 16px; letter-spacing: .08em; color: var(--muted); margin-top: 34px; font-weight: 600; }
+.curtain { position: absolute; inset: 0; background: var(--cream); opacity: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">{{SPRITE}}</svg>
+
+<div class="stage">
+  <div class="glow"></div>
+  {{SPECKS}}
+  <div class="frame"></div>
+  <svg class="garland"><rect width="100%" height="100%" fill="url(#garland)"/></svg>
+  <div class="lamp" style="left:52px;--len:34px"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+  <div class="lamp" style="right:52px;--len:34px;animation-delay:-2.2s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+  <div class="ajrak"></div>
+  {{PETALS}}
+
+  <!-- 1 · Bismillah (soft vocal, before the drop) -->
+  <section class="scene" data-scene="0.3,3.3">
+    <p class="bism foil" data-in="0.3">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <p class="bism-tr it" data-in="1.2">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
+  </section>
+
+  <!-- 2 · Monogram on the drop -->
+  <section class="scene" data-scene="3.5,7.8">
+    <svg class="mono" viewBox="0 0 200 200" data-in="3.5" data-fx="scale" data-halo><use href="#monogram"/></svg>
+    <p class="sd-title" data-in="4.3">وليمي جي دعوت</p>
+    <p class="kicker caps" data-in="4.8">The Valima Invitation</p>
+  </section>
+
+  <!-- 3 · The parents invite -->
+  <section class="scene" data-scene="8.0,13.0">
+    <p class="blessing it" data-in="8.1">With the blessings of Allah<br>and the duas of our elders,</p>
+    <p class="mr caps" data-in="9.0">Mr &amp; Mrs</p>
+    <p class="parents caps" data-in="9.3">Jallal Hyder Shah<br>Bukhari Syed</p>
+    <p class="request it" data-in="10.3">request the pleasure<br>of your company</p>
+    <p class="ofson caps" data-in="11.0">✦ at the Valima of their son ✦</p>
+  </section>
+
+  <!-- 4 · The couple's names -->
+  <section class="scene" data-scene="13.2,19.0">
+    <p class="name foil" data-in="13.3" data-fx="left">Tashkeen</p>
+    <p class="with it" data-in="14.2" data-fx="scale">with</p>
+    <p class="name foil" data-in="14.7" data-fx="right"><span class="cap-a">A</span>nusha</p>
+    <p class="daughter caps" data-in="15.6"><em>daughter of</em>Barkat Ali Nizamani</p>
+    <p class="sd-names foil" data-in="16.4">تاشقين ۽ انوشا</p>
+  </section>
+
+  <!-- 5 · Photo -->
+  <section class="scene" data-scene="19.2,24.6">
+    <div class="photo" data-in="19.3" data-fx="scale"><div class="clip"><img src="../assets/couple.jpg" alt="" data-kb></div></div>
+    <p class="photo-names foil" data-in="20.4">Tashkeen &amp; <span class="cap-a">A</span>nusha</p>
+  </section>
+
+  <!-- 6 · Date and time -->
+  <section class="scene" data-scene="24.8,29.6">
+    <p class="day caps" data-in="24.9">Tuesday</p>
+    <p class="big29 foil" data-in="25.2" data-fx="scale">29</p>
+    <p class="month caps" data-in="25.7">December 2026</p>
+    <div class="rule" data-in="26.2" data-fx="draw"></div>
+    <p class="times caps" data-in="26.6">Guests <b>7:00 PM</b><br>Dinner <b>9:00 PM</b></p>
+  </section>
+
+  <!-- 7 · Venue -->
+  <section class="scene" data-scene="29.8,34.4">
+    <div class="pin" data-in="29.9" data-fx="scale"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+    <p class="venue" data-in="30.4">Zam Zam Diamond<br>Banquet</p>
+    <p class="addr caps" data-in="31.1">Shah Murad Road · Thatta</p>
+    <p class="insha it" data-in="31.9">— Insha’Allah —</p>
+  </section>
+
+  <!-- 8 · Dua and goodbye -->
+  <section class="scene" data-scene="34.6,41.2">
+    <p class="dua foil" data-in="34.7">بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+    <p class="dua-tr it" data-in="35.6">“May Allah bless you both, shower His blessings<br>upon you, and unite you both in goodness.”</p>
+    <p class="love foil" data-in="36.8">With love &amp; duas</p>
+    <p class="from caps" data-in="37.4">Tashkeen &amp; Anusha</p>
+    <p class="link" data-in="38.2">tashkeensayyad.github.io/Valima-Invite</p>
+  </section>
+
+  <div class="curtain" id="curtain"></div>
+</div>
+
+<script>
+// Turn data-in / data-scene times into CSS animations (all measured from t = 0)
+const FX = { rise: "in-rise", scale: "in-scale", left: "in-left", right: "in-right", draw: "in-draw" };
+document.querySelectorAll(".scene").forEach((scene) => {
+  const [, end] = scene.dataset.scene.split(",").map(Number);
+  scene.querySelectorAll("[data-in]").forEach((el) => {
+    const t = Number(el.dataset.in);
+    const fx = FX[el.dataset.fx || "rise"];
+    const list = [`${fx} 1s cubic-bezier(.2,.7,.2,1) ${t}s both`, `out-fade .9s ease ${end - 0.45}s forwards`];
+    if (el.classList.contains("foil")) list.push(`shimmer 6s ease-in-out ${t}s infinite`);
+    if (el.hasAttribute("data-halo")) list.push(`halo 2.4s ease-in-out ${t + 0.6}s infinite`);
+    el.style.animation = list.join(", ");
+  });
+  scene.querySelectorAll("[data-kb]").forEach((img) => { img.style.animation = `kenburns 6s linear ${Number(scene.dataset.scene.split(",")[0])}s both`; });
+});
+document.getElementById("curtain").style.animation = "in-rise 1.4s ease 40.4s both";
+</script>
+</body>
+</html>
