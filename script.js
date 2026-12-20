@@ -28,7 +28,7 @@ const EVENT = {
   location: "Zam Zam Diamond Banquet, Shah Murad Road, Thatta, Sindh, Pakistan",
   description: BRIDAL
     ? "Mr & Mrs Barkat Ali Nizamani request the pleasure of your company at the Valima of their daughter Anusha with Tashkeen. Guests from 7:00 PM, dinner at 9:00 PM."
-    : "Mr & Mrs Jallal Hyder Shah Bukhari Syed request the pleasure of your company at the Valima of their son Tashkeen with Anusha. Guests from 7:00 PM, dinner at 9:00 PM.",
+    : "Mr & Mrs Syed Jallal Hyder Shah Bukhari request the pleasure of your company at the Valima of their son Tashkeen with Anusha. Guests from 7:00 PM, dinner at 9:00 PM.",
 };
 
 const $ = (id) => document.getElementById(id);

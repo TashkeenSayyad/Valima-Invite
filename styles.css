@@ -468,6 +468,7 @@ body.locked main { transform: scale(1.05); }
 
 .hero .lead { margin: 10px 0; }
 .title {
+  text-wrap: balance;
   font-family: var(--caps);
   font-weight: 600;
   font-size: calc(clamp(13px, 3.4vw, 15px) * var(--fs));
@@ -513,6 +514,7 @@ body.locked main { transform: scale(1.05); }
 .inviters-name {
   font-family: var(--caps); font-weight: 600; font-size: calc(clamp(17px, 4.6vw, 24px) * var(--fs));
   letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.35; margin-top: 2px;
+  text-wrap: balance;
 }
 .inviters-pre.sd-on { font-size: calc(17px * var(--fs)); }
 .inviter-small { color: var(--gold-deep); margin-bottom: 4px; letter-spacing: .12em; line-height: 1.7; }

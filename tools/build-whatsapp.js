@@ -9,11 +9,11 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const A = '<span class="cap-a">A</span>';
 const BRIDAL_TEXT = [
-  ['<p class="inviters-name">Jallal Hyder Shah Bukhari Syed</p>', '<p class="inviters-name">Barkat Ali Nizamani</p>'],
+  ['<p class="inviters-name">Syed Jallal Hyder Shah Bukhari</p>', '<p class="inviters-name">Barkat Ali Nizamani</p>'],
   ['at the Valima of their son', 'at the Valima of their daughter'],
   ['data-n="1">Tashkeen</p>', `data-n="1">${A}nusha</p>`],
   [`data-n="2">${A}nusha</p>`, 'data-n="2">Tashkeen</p>'],
-  ['<em>daughter of</em> Barkat Ali Nizamani', '<em>son of</em> Jallal Hyder Shah Bukhari Syed'],
+  ['<em>daughter of</em> Barkat Ali Nizamani', '<em>son of</em> Syed Jallal Hyder Shah Bukhari'],
   ['تاشقين ۽ انوشا', 'انوشا ۽ تاشقين'],
   ['tashkeensayyad.github.io/Valima-Invite', 'tashkeensayyad.github.io/Valima-Invite/bridal'],
 ];

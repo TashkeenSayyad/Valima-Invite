@@ -44,7 +44,7 @@ In the repository settings, go to **Pages**, choose **Deploy from a branch**, se
 
 ## Bride's family version (/bridal/)
 
-`https://tashkeensayyad.github.io/Valima-Invite/bridal/` is the same invitation sent by the bride's parents: Mr & Mrs Barkat Ali Nizamani invite you to the Valima of their daughter Anusha with Tashkeen (son of Jallal Hyder Shah Bukhari Syed). It has its own preview card (`assets/og-card-bridal.jpg`). Personal links work the same way (`…/bridal/?to=Ahmed+Family`).
+`https://tashkeensayyad.github.io/Valima-Invite/bridal/` is the same invitation sent by the bride's parents: Mr & Mrs Barkat Ali Nizamani invite you to the Valima of their daughter Anusha with Tashkeen (son of Syed Jallal Hyder Shah Bukhari). It has its own preview card (`assets/og-card-bridal.jpg`). Personal links work the same way (`…/bridal/?to=Ahmed+Family`).
 
 `bridal/index.html` is generated from `index.html`; after changing the main page, regenerate it:
 

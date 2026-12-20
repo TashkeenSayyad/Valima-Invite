@@ -28,11 +28,11 @@ REPLACEMENTS = [
     # Door medallion
     (f'<span>T</span><i>✦</i>{A}', f'{A}<i>✦</i><span>T</span>', 2),
     # Welcome card
-    ("Mr &amp; Mrs<br>Jallal Hyder Shah Bukhari Syed", "Mr &amp; Mrs<br>Barkat Ali Nizamani"),
+    ("Mr &amp; Mrs<br>Syed Jallal Hyder Shah Bukhari", "Mr &amp; Mrs<br>Barkat Ali Nizamani"),
     (f'Tashkeen <span class="amp">&amp;</span> {A}nusha', f'{A}nusha <span class="amp">&amp;</span> Tashkeen'),
     ("تاشقين ۽ انوشا", "انوشا ۽ تاشقين", 2),
     # Main invitation
-    ('<p class="inviters-name">Jallal Hyder Shah Bukhari Syed</p>', '<p class="inviters-name">Barkat Ali Nizamani</p>'),
+    ('<p class="inviters-name">Syed Jallal Hyder Shah Bukhari</p>', '<p class="inviters-name">Barkat Ali Nizamani</p>'),
     ("پنهنجي پٽ جي وليمي", "پنهنجي ڌيءَ جي وليمي"),
     ("at the Valima of their son", "at the Valima of their daughter"),
     (f'''          <p class="name script foil">Tashkeen</p>
@@ -42,7 +42,7 @@ REPLACEMENTS = [
      f'''          <p class="name script foil">{A}nusha</p>
           <p class="amp-line"><span data-sd="۽">with</span></p>
           <p class="name script foil">Tashkeen</p>
-          <p class="parent"><em>son of</em> Jallal Hyder Shah Bukhari Syed</p>'''),
+          <p class="parent"><em>son of</em> Syed Jallal Hyder Shah Bukhari</p>'''),
     # Closing and footer
     ("Tashkeen &amp; Anusha</p>", "Anusha &amp; Tashkeen</p>"),
     ("<p>Tashkeen &amp; Anusha · 29.12.2026 · Thatta</p>", "<p>Anusha &amp; Tashkeen · 29.12.2026 · Thatta</p>"),

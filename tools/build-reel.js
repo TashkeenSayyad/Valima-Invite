@@ -18,15 +18,15 @@ const OUT = path.join(ROOT, BRIDAL ? 'valima-reel-bridal.mp4' : 'valima-reel.mp4
 const A = '<span class="cap-a">A</span>';
 const BRIDAL_TEXT = [
   // the welcome card on the doors
-  ['Mr &amp; Mrs<br>Jallal Hyder Shah Bukhari Syed', 'Mr &amp; Mrs<br>Barkat Ali Nizamani'],
+  ['Mr &amp; Mrs<br>Syed Jallal Hyder Shah Bukhari', 'Mr &amp; Mrs<br>Barkat Ali Nizamani'],
   [`Tashkeen <span class="amp">&amp;</span> ${A}nusha`, `${A}nusha <span class="amp">&amp;</span> Tashkeen`],
   [`<span>T</span><i>✦</i>${A}`, `${A}<i>✦</i><span>T</span>`],
   // the scenes
-  ['Jallal Hyder Shah<br>Bukhari Syed', 'Barkat Ali<br>Nizamani'],
+  ['Syed Jallal Hyder<br>Shah Bukhari', 'Barkat Ali<br>Nizamani'],
   ['at the Valima of their son', 'at the Valima of their daughter'],
   [`data-in="15.6" data-fx="write">Tashkeen</p>`, `data-in="15.6" data-fx="write">${A}nusha</p>`],
   [`data-in="17.4" data-fx="write">${A}nusha</p>`, `data-in="17.4" data-fx="write">Tashkeen</p>`],
-  ['<em>daughter of</em> Barkat Ali Nizamani', '<em>son of</em> Jallal Hyder Shah Bukhari Syed'],
+  ['<em>daughter of</em> Barkat Ali Nizamani', '<em>son of</em> Syed Jallal Hyder Shah Bukhari'],
   ['تاشقين ۽ انوشا', 'انوشا ۽ تاشقين'],
   [`Tashkeen &amp; ${A}nusha`, `${A}nusha &amp; Tashkeen`],
   ['Tashkeen &amp; Anusha', 'Anusha &amp; Tashkeen'],
