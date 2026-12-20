@@ -54,7 +54,7 @@ npm run bridal
 
 ## Video reel (made for phones)
 
-`valima-reel.mp4` is a 42-second, 1080×1920 video composed for vertical viewing, not a recording of the website: eight scenes (Bismillah, monogram on the music's drop, the parents' invitation, the names, the photo, date and times, venue, dua and goodbye) with large text kept clear of the WhatsApp/Instagram controls, soft cross-fades, petals and lanterns, and *Lam Yati Nazeero Kafi Nazarin* as the soundtrack. Edit `video/reel.html` (timings are in seconds) and rebuild:
+`valima-reel.mp4` is a 42-second, 1080×1920 video composed for vertical viewing, not a recording of the website: eight scenes (Bismillah, monogram on the music's drop, the parents' invitation, the names, the photo, date and times, venue, dua and goodbye) with large text kept clear of the WhatsApp/Instagram controls, soft cross-fades, petals and lanterns, and *Lam Yati Nazeero Kafi Nazarin* as the soundtrack. `valima-reel-bridal.mp4` is the same video sent by the bride's parents (Mr & Mrs Barkat Ali Nizamani, "their daughter", Anusha first, link to `/bridal`). Edit `video/reel.html` (timings are in seconds) and rebuild both:
 
 ```bash
 npm run reel

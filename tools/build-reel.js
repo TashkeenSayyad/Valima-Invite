@@ -1,4 +1,4 @@
-// Renders video/reel.html into valima-reel.mp4: a 9:16 video made for phones
+// Renders video/reel.html into valima-reel.mp4 (or valima-reel-bridal.mp4 with --bridal): a 9:16 video made for phones
 // (WhatsApp status, Instagram reel), with the Valima music.
 //   node tools/build-reel.js            (needs Playwright and ffmpeg)
 // Every frame is rendered with all animations set to the exact time, so motion is smooth and text sharp.
@@ -11,7 +11,21 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const FPS = 30;
 const DURATION = 42;            // seconds
-const OUT = path.join(ROOT, 'valima-reel.mp4');
+// --bridal: the same video sent by the bride's parents (Anusha first)
+const BRIDAL = process.argv.includes('--bridal');
+const OUT = path.join(ROOT, BRIDAL ? 'valima-reel-bridal.mp4' : 'valima-reel.mp4');
+const A = '<span class="cap-a">A</span>';
+const BRIDAL_TEXT = [
+  ['Jallal Hyder Shah<br>Bukhari Syed', 'Barkat Ali<br>Nizamani'],
+  ['✦ at the Valima of their son ✦', '✦ at the Valima ✦<br>of their daughter'],
+  [`<p class="name foil" data-in="13.3" data-fx="left">Tashkeen</p>`, `<p class="name foil" data-in="13.3" data-fx="left">${A}nusha</p>`],
+  [`<p class="name foil" data-in="14.7" data-fx="right">${A}nusha</p>`, `<p class="name foil" data-in="14.7" data-fx="right">Tashkeen</p>`],
+  ['<em>daughter of</em>Barkat Ali Nizamani', '<em>son of</em>Jallal Hyder Shah Bukhari Syed'],
+  ['تاشقين ۽ انوشا', 'انوشا ۽ تاشقين'],
+  [`Tashkeen &amp; ${A}nusha`, `${A}nusha &amp; Tashkeen`],
+  ['Tashkeen &amp; Anusha', 'Anusha &amp; Tashkeen'],
+  ['tashkeensayyad.github.io/Valima-Invite', 'tashkeensayyad.github.io/Valima-Invite/bridal'],
+];
 
 // Reuse the website's own artwork: the SVG sprite (garland, monogram, lantern, gradients) and pattern variables
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -29,7 +43,12 @@ const colors = ['#d4af37', '#f1d98a', '#b8862b', '#c8233a', '#e3a21e', '#fbe7a1'
 const petals = Array.from({ length: 34 }, (_, i) =>
   `<span class="petal" style="left:${(rnd() * 100).toFixed(1)}%;background:${colors[i % colors.length]};--dx:${((rnd() - .5) * 180).toFixed(0)}px;--spin:${(360 + rnd() * 540).toFixed(0)}deg;animation-duration:${(4.5 + rnd() * 3.5).toFixed(1)}s;animation-delay:${(3.5 + rnd() * 2.2).toFixed(2)}s;scale:${(0.6 + rnd() * 0.7).toFixed(2)}"></span>`).join('\n  ');
 
-const html = fs.readFileSync(path.join(ROOT, 'video', 'reel.html'), 'utf8')
+let template = fs.readFileSync(path.join(ROOT, 'video', 'reel.html'), 'utf8');
+if (BRIDAL) for (const [from, to] of BRIDAL_TEXT) {
+  if (!template.includes(from)) throw new Error('bridal text not found: ' + from);
+  template = template.split(from).join(to);
+}
+const html = template
   .replace('{{SPRITE}}', spriteBody).replace('{{SITE_VARS}}', siteVars)
   .replace('{{SPECKS}}', specks).replace('{{PETALS}}', petals);
 const built = path.join(ROOT, 'video', '.reel.built.html');
