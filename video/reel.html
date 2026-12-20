@@ -4,293 +4,297 @@
 <meta charset="utf-8">
 <title>Valima reel</title>
 <!--
-  Cinematic 9:16 video for phones (not a recording of the website).
-  Rendered frame by frame by tools/build-reel.js at 1080 x 1920, 30 fps.
-  Scene cuts sit on the music's 4-beat bars: the rhythm drops at 3.5 s, then every 4 s (2 s half-bars).
-  Timing attributes are in seconds: data-scene="start,end", data-in="enter time", data-fx = enter effect.
-  Text stays inside the safe area (y 120-740) clear of WhatsApp / Instagram controls.
+  9:16 video of the invitation, rendered frame by frame by tools/build-reel.js (1080 x 1920, 30 fps).
+  It uses the website's own stylesheet and components (palace doors, welcome card, Mughal arch,
+  garland, marigold strings, lanterns, jaali), so the design is identical to the site.
+  Only the experience is a video's: no scrolling or buttons; one idea per musical bar inside the arch,
+  large type, gentle camera movement, everything inside the safe area of WhatsApp / Instagram.
+  The music's rhythm drops at 3.5 s, where the doors open; later cuts sit on its bars (every 4 s / 2 s).
+  Times are in seconds: data-scene="start,end", data-in="enter", data-fx = enter effect.
 -->
 <style>
+/* The site loads these from Google Fonts; the video uses the same fonts from local files */
 @font-face { font-family: "Great Vibes"; src: url("../assets/fonts/GreatVibes-Regular.woff2"); }
 @font-face { font-family: "Alex Brush"; src: url("../assets/fonts/AlexBrush-Regular.woff2"); }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/CormorantGaramond-Variable.woff2"); font-weight: 300 700; }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/CormorantGaramond-Italic.woff2"); font-style: italic; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond-Variable.woff2"); font-weight: 300 700; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond-Italic.woff2"); font-style: italic; }
 @font-face { font-family: "Amiri"; src: url("../assets/fonts/Amiri-Regular-arabic.woff2"); }
-@font-face { font-family: "Lateef"; src: url("../assets/fonts/Lateef-SemiBold-arabic.woff2"); }
-
-:root {
-  --ivory: #f6ead0; --ivory-soft: rgba(246, 234, 208, .8);
-  --gold: #d8b25e; --gold-soft: #e9cd7e; --gold-deep: #b8892e;
-  --wine: #3a0a14; --wine-deep: #160307;
-  --foil: linear-gradient(100deg, #b8892e 0%, #e9cd7e 22%, #fff4cc 38%, #e6c470 52%, #c49a3c 68%, #f3dc95 84%, #b8892e 100%);
-  {{SITE_VARS}}
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
-body { font-family: "Cormorant", Georgia, serif; color: var(--ivory); text-align: center; font-feature-settings: "lnum" 1; }
-.stage { position: absolute; inset: 0; overflow: hidden; }
-
-/* ---------- Atmosphere (whole video) ---------- */
-.bg { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 60% at 50% 42%, #571322 0%, var(--wine) 48%, var(--wine-deep) 100%); }
-.pattern { position: absolute; inset: -60px; background: var(--jaali); background-size: 56px 56px; opacity: .55; filter: sepia(1) saturate(2.2) brightness(1.35);
-  -webkit-mask: radial-gradient(ellipse 70% 55% at 50% 45%, transparent 30%, #000 85%); animation: drift-bg 40s linear infinite; }
-@keyframes drift-bg { to { transform: translate(56px, -56px); } }
-.bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(240, 205, 130, .5), rgba(240, 205, 130, .12) 45%, transparent 70%);
-  animation: float-bokeh ease-in-out infinite alternate; }
-@keyframes float-bokeh { from { transform: translate(0, 0) scale(1); } to { transform: translate(var(--dx), var(--dy)) scale(1.15); } }
-.dust { position: absolute; bottom: -8px; width: calc(3px * var(--s, 1)); height: calc(3px * var(--s, 1)); border-radius: 50%; background: #fff1c2; box-shadow: 0 0 6px 2px rgba(255, 220, 140, .6);
-  animation: rise-dust linear infinite both; }
-@keyframes rise-dust { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 85% { opacity: .8; } 100% { transform: translate(var(--dx), -980px); opacity: 0; } }
-.petal { position: absolute; top: -30px; width: calc(14px * var(--s, 1)); height: calc(18px * var(--s, 1)); border-radius: 80% 0 80% 0; animation: fall linear both; }
-@keyframes fall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .95; } 90% { opacity: .8; } 100% { transform: translate(var(--dx), 1050px) rotate(var(--spin)); opacity: 0; } }
-.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, .6) 100%); pointer-events: none; }
-.grain { position: absolute; inset: -40px; background: var(--grain); background-size: 160px 160px; opacity: .22; mix-blend-mode: overlay; animation: grain 0.6s steps(6) infinite; }
-@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-18px, 9px); } 40% { transform: translate(11px, -15px); } 60% { transform: translate(-7px, 19px); } 80% { transform: translate(15px, 5px); } }
-
-/* Gold frame with paisley corners */
-.frame { position: absolute; inset: 20px; border: 1.5px solid rgba(216, 178, 94, .85); }
-.frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(216, 178, 94, .4); }
-.corner { position: absolute; width: 46px; height: 46px; }
-.corner.tl { left: 8px; top: 8px; transform: rotate(180deg) scaleX(-1); } .corner.tr { right: 8px; top: 8px; transform: rotate(180deg); }
-.corner.bl { left: 8px; bottom: 8px; transform: scaleX(-1); } .corner.br { right: 8px; bottom: 8px; }
-
-/* Light: flash on the drop, sweeps on each cut */
-.flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(255, 244, 210, .95), rgba(255, 220, 150, .35) 40%, transparent 70%); opacity: 0; mix-blend-mode: screen; }
-@keyframes flash { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
-.sweep { position: absolute; top: -20%; bottom: -20%; width: 46%; left: -60%; opacity: 0; mix-blend-mode: screen;
-  background: linear-gradient(90deg, transparent, rgba(255, 228, 170, .32), rgba(255, 246, 220, .55), rgba(255, 228, 170, .32), transparent); transform: skewX(-18deg); }
-@keyframes sweep { 0% { left: -60%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 115%; opacity: 0; } }
-.curtain { position: absolute; inset: 0; background: #000; opacity: 0; }
-@keyframes curtain-in { to { opacity: 1; } }
-@keyframes curtain-out { from { opacity: 1; } to { opacity: 0; } }
-
-/* ---------- Scenes ---------- */
-.scene { position: absolute; inset: 0; }
-.cam { position: absolute; left: 44px; right: 44px; top: 120px; bottom: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+</style>
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* ---------- Video frame ---------- */
+html, body { width: 540px; height: 960px; overflow: hidden; }
+body.reel { background: var(--cream); }
+.reel .stage { position: absolute; inset: 0; overflow: hidden; }
+.reel .inside { position: absolute; inset: 0; transform-origin: 50% 40%;
+  background: radial-gradient(ellipse at center, rgba(255, 253, 246, .96) 30%, rgba(253, 249, 239, .7) 75%), var(--jaali), var(--cream); }
+.reel .garland-top { position: absolute; top: 0; left: 0; width: 100%; height: 48px; z-index: 3; }
+.reel .arch { position: absolute; left: 24px; right: 24px; top: 100px; bottom: 64px; width: auto; margin: 0; padding: 0;
+  border-radius: 50% 50% 10px 10px / 170px 170px 10px 10px; }
+.reel .scene { position: absolute; left: 18px; right: 18px; top: 112px; bottom: 108px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 [data-in] { opacity: 0; }
-@keyframes push { from { transform: scale(1); } to { transform: scale(1.05); } }
-@keyframes scene-out { from { opacity: 1; } to { opacity: 0; transform: scale(1.04); } }
+
+/* ---------- Bigger type for a phone-sized video ---------- */
+.reel .bismillah { font-size: 52px; line-height: 1.8; }
+.reel .translation-line { font-size: 21px; max-width: 420px; margin: 0 auto 6px; }
+.reel .sd-title { font-size: 64px; line-height: 1.6; margin-top: 18px; }
+.reel .divider { width: 260px; height: 40px; margin-top: 10px; }
+.reel .lead { font-size: 27px; line-height: 1.5; margin: 0; }
+.reel .inviters { margin: 26px 0 22px; }
+.reel .inviters-pre { font-size: 17px; }
+.reel .inviters-name { font-size: 33px; line-height: 1.3; }
+.reel .title { font-size: 16px; letter-spacing: .24em; margin-top: 24px; }
+.reel .couple .name { font-size: 100px; line-height: 1.18; }
+.reel .amp-line { font-size: 28px; }
+.reel .parent { font-size: 18px; margin-top: 4px; }
+.reel .parent em { font-size: 23px; }
+.reel .sindhi-names { font-size: 58px; margin-top: 16px; }
+.reel .couple-photo { width: 330px; margin: 0 auto; }
+.reel .photo-frame .clip { overflow: hidden; border-radius: 50% 50% 4px 4px / 33% 33% 4px 4px; }
+.reel .photo-frame img { border-radius: 0; transform-origin: 50% 55%; }
+.reel .photo-names { font-family: var(--script); font-size: 54px; line-height: 1.25; margin-top: 18px; white-space: nowrap; padding: 0 .12em; }
+.reel .date-block { max-width: 452px; width: 100%; gap: 18px; margin: 0 auto; }
+.reel .date-side { font-size: 19px; padding: 12px 0; }
+.reel .date-main .month, .reel .date-main .year { font-size: 19px; }
+.reel .date-main .day { font-size: 140px; margin: 10px 0; }
+.reel .times { font-family: var(--caps); font-weight: 600; font-size: 23px; letter-spacing: .16em; line-height: 1.9; text-transform: uppercase; margin-top: 34px; color: var(--ink); }
+.reel .times b { color: var(--gold-deep); font-weight: 600; }
+.reel .venue-lamp { width: 56px; height: 101px; filter: drop-shadow(0 6px 14px rgba(255, 200, 100, .55)); transform-origin: 50% 0; }
+.reel .venue-kicker { font-family: var(--caps); font-weight: 600; font-size: 17px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-deep); margin-top: 20px; }
+.reel .venue-line { font-size: 42px; line-height: 1.25; margin-top: 10px; }
+.reel .venue-sub { font-size: 20px; margin-top: 14px; }
+.reel .inshallah { font-size: 26px; margin-top: 22px; }
+.reel .arabic { font-family: var(--arabic); font-size: 40px; line-height: 1.9; }
+.reel .translation { font-size: 25px; line-height: 1.5; margin-top: 10px; }
+.reel .watermark { width: 380px; height: 380px; opacity: .1; }
+.reel .signoff { font-size: 58px; white-space: nowrap; }
+.reel .from { font-size: 19px; margin-top: 8px; }
+.reel .await { font-style: italic; font-size: 28px; line-height: 1.45; color: var(--muted); margin-top: 28px; }
+.reel .link { font-family: var(--caps); font-weight: 600; font-size: 16px; letter-spacing: .06em; color: var(--gold-deep); margin-top: 30px; }
+/* The welcome card on the doors, as on the site, without the button */
+.reel .opening-card { padding-bottom: 56px; }
+
+/* ---------- Motion ---------- */
 @keyframes in-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes in-track { from { opacity: 0; letter-spacing: .9em; } to { opacity: 1; } }
-@keyframes in-scale { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes in-scale { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes in-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes in-draw { from { opacity: 1; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+@keyframes in-track { from { opacity: 0; letter-spacing: .7em; } to { opacity: 1; } }
 @keyframes in-write { from { opacity: 1; -webkit-mask-position: 100% 0; } to { opacity: 1; -webkit-mask-position: 0 0; } }
 .write { -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 60%); -webkit-mask-size: 230% 100%; -webkit-mask-repeat: no-repeat; }
-@keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-@keyframes glow-pulse { 0%, 100% { filter: drop-shadow(0 0 6px rgba(240, 205, 130, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
-  50% { filter: drop-shadow(0 0 18px rgba(240, 205, 130, .65)) drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); } }
-
-.foil { background: var(--foil); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px rgba(240, 205, 130, .4)) drop-shadow(0 2px 2px rgba(0, 0, 0, .5)); }
-.caps { font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
-.it { font-style: italic; color: var(--ivory-soft); }
-.rule { width: 230px; height: 1px; margin: 20px auto; position: relative; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--gold-soft); transform: rotate(45deg); box-shadow: 0 0 10px rgba(255, 220, 140, .8); }
-
-/* Scene: Bismillah */
-.bism { font-family: "Amiri"; font-size: 58px; line-height: 1.7; direction: rtl; }
-.bism-tr { font-size: 25px; line-height: 1.4; margin-top: 10px; }
-/* Scene: monogram with light rays */
-.rays { position: absolute; left: 50%; top: 42%; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 160, .2) 0deg 3deg, transparent 3deg 15deg);
-  -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%); animation: spin 30s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.mono { width: 300px; height: 300px; }
-.sd-title { font-family: "Lateef"; font-size: 62px; line-height: 1.4; direction: rtl; margin-top: 6px; }
-.kicker { font-size: 18px; color: var(--ivory); margin-top: 6px; }
-/* Scene: the parents */
-.blessing { font-size: 28px; line-height: 1.45; }
-.mr { font-size: 18px; margin-top: 30px; color: var(--ivory); }
-.parents { font-size: 33px; line-height: 1.3; letter-spacing: .08em; margin-top: 8px; white-space: nowrap; }
-.request { font-size: 28px; line-height: 1.45; margin-top: 26px; }
-.ofson { font-size: 19px; color: var(--gold-soft); margin-top: 18px; line-height: 1.7; }
-/* Scene: names */
-.name { font-family: "Great Vibes"; font-size: 116px; white-space: nowrap; line-height: 1.15; padding: 0 .14em; }
-.cap-a { font-family: "Alex Brush"; }
-.with { font-size: 30px; color: var(--gold-soft); display: flex; align-items: center; gap: 18px; }
-.with::before, .with::after { content: ""; width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.parent-line { font-size: 18px; letter-spacing: .16em; margin-top: 4px; color: var(--ivory); }
-.parent-line em { display: block; font-size: 22px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ivory-soft); }
-.sd-names { font-family: "Lateef"; font-size: 58px; direction: rtl; margin-top: 22px; line-height: 1.3; }
-/* Full-bleed photo scenes */
-.photo-bg { position: absolute; inset: 0; overflow: hidden; }
-.photo-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 55% 70%; }
-.photo-bg::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(22, 3, 7, .86) 0%, rgba(22, 3, 7, .55) 30%, rgba(22, 3, 7, 0) 50%, rgba(22, 3, 7, 0) 78%, rgba(22, 3, 7, .55) 100%); }
-@keyframes kenburns { from { transform: scale(1.16) translateY(18px); } to { transform: scale(1.0) translateY(0); } }
-.photo-top { position: absolute; left: 40px; right: 40px; top: 120px; }
-.photo-names { font-family: "Great Vibes"; font-size: 58px; white-space: nowrap; line-height: 1.2; padding: 0 .12em; }
-.photo-date { font-size: 20px; color: var(--ivory); margin-top: 6px; letter-spacing: .4em; }
-.blurred img { filter: blur(7px) brightness(.55) saturate(.9); transform: scale(1.1); }
-.blurred::after { background: rgba(22, 3, 7, .45); }
-/* Scene: date */
-.day { font-size: 24px; letter-spacing: .45em; color: var(--ivory); }
-.ring { position: relative; width: 300px; height: 300px; display: grid; place-items: center; margin: 10px 0; }
-.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ring circle { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 870; stroke-dashoffset: 870; }
-@keyframes draw-ring { to { stroke-dashoffset: 0; } }
-.big29 { font-size: 190px; font-weight: 600; line-height: 1; padding-top: 6px; }
-.month { font-size: 28px; letter-spacing: .36em; }
-.times { font-size: 22px; letter-spacing: .18em; line-height: 1.9; color: var(--ivory); margin-top: 4px; }
-.times b { color: var(--gold-soft); font-weight: 600; }
-/* Scene: venue */
-.pin svg { width: 64px; height: 115px; filter: drop-shadow(0 0 22px rgba(255, 210, 120, .8)); animation: sway 4s ease-in-out infinite; transform-origin: 50% 0; }
-@keyframes sway { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
-.venue-kicker { font-size: 18px; color: var(--gold-soft); margin-top: 22px; }
-.venue { font-size: 50px; font-weight: 600; line-height: 1.15; margin-top: 10px; letter-spacing: .01em; }
-.addr { font-size: 20px; margin-top: 16px; color: var(--ivory); }
-.insha { font-size: 28px; margin-top: 28px; }
-/* Scene: dua */
-.dua { font-family: "Amiri"; font-size: 40px; line-height: 1.9; direction: rtl; }
-.dua-tr { font-size: 26px; line-height: 1.45; margin-top: 12px; }
-/* Closing */
-.love { font-family: "Great Vibes"; font-size: 68px; white-space: nowrap; line-height: 1.2; padding: 0 .12em; }
-.from { font-size: 20px; margin-top: 10px; color: var(--ivory); }
-.await { font-size: 27px; line-height: 1.4; margin-top: 30px; }
-.link { font-size: 16px; letter-spacing: .06em; color: var(--gold-soft); margin-top: 34px; font-weight: 600; }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes scene-out { to { opacity: 0; transform: scale(1.03); } }
+@keyframes kenburns { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes settle { from { transform: scale(1.035); } to { transform: none; } }
+@keyframes card-out { to { opacity: 0; transform: scale(.97); } }
+@keyframes door-l { from { transform: none; } to { transform: rotateY(-100deg); } }
+@keyframes door-r { from { transform: none; } to { transform: rotateY(100deg); } }
+@keyframes light-open { from { opacity: 0; transform: scaleX(.08); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes rise-away { to { opacity: 0; translate: 0 -24px; } }
+@keyframes inside-push { from { transform: scale(1.05); } to { transform: scale(1); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes curtain-in { from { opacity: 0; } to { opacity: 1; } }
+.reel .rpetal { position: absolute; top: -30px; width: calc(13px * var(--s, 1)); height: calc(17px * var(--s, 1)); border-radius: 80% 0 80% 0; z-index: 40; }
+@keyframes rfall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .95; } 90% { opacity: .8; } 100% { transform: translate(var(--dx), 1050px) rotate(var(--spin)); opacity: 0; } }
+.reel .gold-dust { position: absolute; bottom: -8px; width: calc(4px * var(--s, 1)); height: calc(4px * var(--s, 1)); border-radius: 50%; background: radial-gradient(circle, #fff6d6, #d4a63e 70%); z-index: 4; }
+@keyframes dust-rise { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: .85; } 100% { transform: translate(var(--dx), -980px); opacity: 0; } }
+.reel .curtain { position: absolute; inset: 0; background: var(--ivory); opacity: 0; z-index: 90; }
 </style>
 </head>
-<body>
+<body class="reel">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{{SPRITE}}</svg>
 
 <div class="stage">
-  <div class="bg"></div>
-  <div class="pattern"></div>
-  {{BOKEH}}
-
-  <!-- 1 · Bismillah, over the soft vocal -->
-  <section class="scene" data-scene="0,3.5">
-    <div class="cam">
-      <p class="bism foil" data-in="0.5" data-fx="fade">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-      <p class="bism-tr it" data-in="1.4">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
+  <!-- ===== Inside: the site's hero (jaali, garland, marigold strings, lanterns, Mughal arch) ===== -->
+  <div class="inside" id="inside">
+    <svg class="garland garland-top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland)"/></svg>
+    <div class="laris laris-left" aria-hidden="true">
+      <svg style="height:52%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+      <svg style="height:34%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+      <svg style="height:20%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
     </div>
-  </section>
-
-  <!-- 2 · Monogram on the drop -->
-  <section class="scene" data-scene="3.5,7.5">
-    <div class="rays" data-in="3.5" data-fx="fade"></div>
-    <div class="cam">
-      <svg class="mono" viewBox="0 0 200 200" data-in="3.5" data-fx="scale" data-glow><use href="#monogram"/></svg>
-      <p class="sd-title foil" data-in="4.4">وليمي جي دعوت</p>
-      <p class="kicker caps" data-in="5.0" data-fx="track">The Valima Invitation</p>
+    <div class="laris laris-right" aria-hidden="true">
+      <svg style="height:20%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+      <svg style="height:34%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
+      <svg style="height:52%"><rect width="100%" height="100%" fill="url(#lari)"/></svg>
     </div>
-  </section>
-
-  <!-- 3 · The parents invite -->
-  <section class="scene" data-scene="7.5,13.5">
-    <div class="cam">
-      <p class="blessing it" data-in="7.7">With the blessings of Allah<br>and the duas of our elders,</p>
-      <p class="mr caps" data-in="8.7" data-fx="track">Mr &amp; Mrs</p>
-      <p class="parents caps foil" data-in="9.0">Jallal Hyder Shah<br>Bukhari Syed</p>
-      <p class="request it" data-in="10.2">request the pleasure<br>of your company</p>
-      <p class="ofson caps" data-in="11.0" data-fx="track">✦ at the Valima ✦<br>of their son</p>
+    <div class="lamps" aria-hidden="true">
+      <div class="lamp" style="--x:9%;--len:90px;--d:0s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+      <div class="lamp" style="--x:19%;--len:40px;--d:-1.4s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+      <div class="lamp" style="--x:81%;--len:40px;--d:-.7s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
+      <div class="lamp" style="--x:91%;--len:90px;--d:-2.1s"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
     </div>
-  </section>
+    {{DUST}}
 
-  <!-- 4 · The names, written in -->
-  <section class="scene" data-scene="13.5,19.5">
-    <div class="cam">
-      <p class="name foil write" data-in="13.6" data-fx="write">Tashkeen</p>
-      <p class="with it" data-in="14.9">with</p>
-      <p class="name foil write" data-in="15.5" data-fx="write"><span class="cap-a">A</span>nusha</p>
-      <p class="parent-line caps" data-in="16.8"><em>daughter of</em>Barkat Ali Nizamani</p>
-      <p class="sd-names foil" data-in="17.4">تاشقين ۽ انوشا</p>
+    <div class="arch">
+      <svg class="finial" viewBox="0 0 60 60" aria-hidden="true"><use href="#finial"/></svg>
+      <svg class="kairi-corner bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#kairi"/></svg>
+      <svg class="kairi-corner br" viewBox="0 0 64 64" aria-hidden="true"><use href="#kairi"/></svg>
+
+      <!-- 1 · Bismillah and the Sindhi heading (seen as the doors open) -->
+      <section class="scene" data-scene="3.4,9.5">
+        <p class="bismillah foil" lang="ar" dir="rtl" data-in="3.9" data-fx="fade">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="translation-line" data-in="4.6">In the name of Allah,<br>the Most Gracious, the Most Merciful</p>
+        <p class="sd sd-title foil" lang="sd" dir="rtl" data-in="5.5" data-fx="scale">وليمي جي دعوت</p>
+        <p class="translation-line" data-in="6.1">Valime ji Dawat · The Valima Invitation</p>
+        <svg class="divider" viewBox="0 0 200 30" aria-hidden="true" data-in="6.6" data-fx="scale"><use href="#kairi-divider"/></svg>
+      </section>
+
+      <!-- 2 · The parents invite -->
+      <section class="scene" data-scene="9.5,15.5">
+        <p class="lead" data-in="9.7">With the blessings of Allah <span class="sym">ﷻ</span><br>and the duas of our elders,</p>
+        <div class="inviters">
+          <p class="inviters-pre" data-in="10.6" data-fx="track">Mr &amp; Mrs</p>
+          <p class="inviters-name" data-in="10.9">Jallal Hyder Shah<br>Bukhari Syed</p>
+        </div>
+        <p class="lead" data-in="11.9">request the pleasure<br>of your company</p>
+        <p class="title" data-in="12.6" data-fx="track">at the Valima of their son</p>
+      </section>
+
+      <!-- 3 · The couple's names, written in -->
+      <section class="scene" data-scene="15.5,21.5">
+        <div class="couple">
+          <p class="name script foil" data-in="15.6" data-fx="write">Tashkeen</p>
+          <p class="amp-line" data-in="17.0"><span>with</span></p>
+          <p class="name script foil" data-in="17.4" data-fx="write"><span class="cap-a">A</span>nusha</p>
+          <p class="parent" data-in="18.8"><em>daughter of</em> Barkat Ali Nizamani</p>
+          <p class="sd sindhi-names foil" lang="sd" dir="rtl" data-in="19.4">تاشقين ۽ انوشا</p>
+          <span class="sparkle" style="--x:6%;--y:4%;--d:0s"></span>
+          <span class="sparkle" style="--x:90%;--y:14%;--d:1.1s"></span>
+          <span class="sparkle" style="--x:14%;--y:46%;--d:2.3s"></span>
+          <span class="sparkle" style="--x:86%;--y:52%;--d:.6s"></span>
+          <span class="sparkle" style="--x:70%;--y:92%;--d:2.9s"></span>
+        </div>
+      </section>
+
+      <!-- 4 · The couple's photo in the gold arch -->
+      <section class="scene" data-scene="21.5,27.5">
+        <figure class="couple-photo" data-in="21.6" data-fx="scale">
+          <div class="photo-frame"><div class="clip"><img src="../assets/couple.jpg" width="900" height="1254" alt="" data-kb></div></div>
+        </figure>
+        <p class="photo-names foil" data-in="22.8" data-fx="write">Tashkeen &amp; <span class="cap-a">A</span>nusha</p>
+      </section>
+
+      <!-- 5 · Date and time -->
+      <section class="scene" data-scene="27.5,31.5">
+        <div class="date-block">
+          <div class="date-side" data-in="27.9" data-fx="fade">Tuesday</div>
+          <div class="date-main">
+            <span class="month" data-in="27.7" data-fx="track">December</span>
+            <span class="day foil" data-in="27.6" data-fx="scale">29</span>
+            <span class="year" data-in="27.8" data-fx="track">2026</span>
+          </div>
+          <div class="date-side" data-in="27.9" data-fx="fade">7:00 PM</div>
+        </div>
+        <p class="times" data-in="28.8">Guests <b>7:00 PM</b><br>Dinner <b>9:00 PM</b></p>
+      </section>
+
+      <!-- 6 · Venue -->
+      <section class="scene" data-scene="31.5,35.5">
+        <svg class="venue-lamp" viewBox="0 0 40 72" data-in="31.6" data-fx="scale"><use href="#lantern"/></svg>
+        <p class="venue-kicker" data-in="32.0" data-fx="track">Venue</p>
+        <p class="venue-line" data-in="32.3">Zam Zam Diamond<br>Banquet<br><span class="venue-sub">Shah Murad Road · Thatta</span></p>
+        <p class="inshallah" data-in="33.4">— Insha’Allah —</p>
+      </section>
+
+      <!-- 7 · Dua -->
+      <section class="scene" data-scene="35.5,39.5">
+        <svg class="divider" viewBox="0 0 200 30" aria-hidden="true" data-in="35.6" data-fx="scale"><use href="#kairi-divider"/></svg>
+        <p class="arabic foil" lang="ar" dir="rtl" data-in="35.8" data-fx="fade">بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+        <p class="translation" data-in="36.8">“May Allah bless you both, shower His blessings<br>upon you, and unite you both in goodness.”</p>
+      </section>
+
+      <!-- 8 · With love and duas -->
+      <section class="scene" data-scene="39.5,47">
+        <svg class="divider" viewBox="0 0 200 30" aria-hidden="true" data-in="39.6" data-fx="scale"><use href="#kairi-divider"/></svg>
+        <p class="script signoff foil" data-in="39.8" data-fx="write">With love &amp; duas</p>
+        <p class="from" data-in="41.0" data-fx="track">Tashkeen &amp; Anusha</p>
+        <p class="await" data-in="41.6">We look forward<br>to welcoming you</p>
+        <p class="link" data-in="42.4">tashkeensayyad.github.io/Valima-Invite</p>
+      </section>
     </div>
-  </section>
+  </div>
 
-  <!-- 5 · The couple, full screen -->
-  <section class="scene" data-scene="19.5,25.5">
-    <div class="photo-bg" data-in="19.5" data-fx="fade"><img src="couple-full.jpg" alt="" data-kb></div>
-    <div class="photo-top">
-      <p class="photo-names foil write" data-in="20.2" data-fx="write">Tashkeen &amp; <span class="cap-a">A</span>nusha</p>
-      <p class="photo-date caps" data-in="21.6" data-fx="track">29 · 12 · 2026</p>
-    </div>
-  </section>
-
-  <!-- 6 · Date and time -->
-  <section class="scene" data-scene="25.5,29.5">
-    <div class="cam">
-      <p class="day caps" data-in="25.6" data-fx="track">Tuesday</p>
-      <div class="ring" data-in="25.8" data-fx="fade">
-        <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="138" data-ring/></svg>
-        <p class="big29 foil" data-in="26.0" data-fx="scale" data-glow>29</p>
-      </div>
-      <p class="month caps foil" data-in="26.6" data-fx="track">December 2026</p>
-      <p class="times caps" data-in="27.4">Guests <b>7:00 PM</b><br>Dinner <b>9:00 PM</b></p>
-    </div>
-  </section>
-
-  <!-- 7 · Venue -->
-  <section class="scene" data-scene="29.5,33.5">
-    <div class="cam">
-      <div class="pin" data-in="29.6" data-fx="scale"><svg viewBox="0 0 40 72"><use href="#lantern"/></svg></div>
-      <p class="venue-kicker caps" data-in="30.0" data-fx="track">Venue</p>
-      <p class="venue foil" data-in="30.3">Zam Zam Diamond<br>Banquet</p>
-      <p class="addr caps" data-in="31.0" data-fx="track">Shah Murad Road · Thatta</p>
-      <p class="insha it" data-in="31.8">— Insha’Allah —</p>
-    </div>
-  </section>
-
-  <!-- 8 · Dua -->
-  <section class="scene" data-scene="33.5,37.5">
-    <div class="cam">
-      <p class="dua foil" data-in="33.6" data-fx="fade">بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
-      <div class="rule" data-in="34.4" data-fx="draw"></div>
-      <p class="dua-tr it" data-in="34.7">“May Allah bless you both, shower His<br>blessings upon you, and unite you<br>both in goodness.”</p>
-    </div>
-  </section>
-
-  <!-- 9 · Closing over the softened photo -->
-  <section class="scene" data-scene="37.5,44">
-    <div class="photo-bg blurred" data-in="37.5" data-fx="fade"><img src="couple-full.jpg" alt=""></div>
-    <div class="cam">
-      <p class="love foil write" data-in="37.8" data-fx="write">With love &amp; duas</p>
-      <p class="from caps" data-in="39.0" data-fx="track">Tashkeen &amp; Anusha</p>
-      <p class="await it" data-in="39.6">We look forward<br>to welcoming you</p>
-      <p class="link" data-in="40.4">tashkeensayyad.github.io/Valima-Invite</p>
-    </div>
-  </section>
-
-  {{DUST}}
   {{PETALS}}
-  <div class="vignette"></div>
-  <div class="grain"></div>
-  <div class="frame"></div>
-  <svg class="corner tl" viewBox="0 0 64 64"><use href="#kairi"/></svg>
-  <svg class="corner tr" viewBox="0 0 64 64"><use href="#kairi"/></svg>
-  <svg class="corner bl" viewBox="0 0 64 64"><use href="#kairi"/></svg>
-  <svg class="corner br" viewBox="0 0 64 64"><use href="#kairi"/></svg>
-  <div class="flash" id="flash"></div>
-  <div class="sweep" id="sweep"></div>
+
+  <!-- ===== Entrance: the site's palace doors with the welcome card ===== -->
+  <div class="opening" id="opening">
+    <div class="door-light" id="doorLight" aria-hidden="true">
+      <span class="speck" style="--x:46%;--d:0s"></span><span class="speck" style="--x:52%;--d:.6s"></span>
+      <span class="speck" style="--x:49%;--d:1.1s"></span><span class="speck" style="--x:55%;--d:1.6s"></span>
+      <span class="speck" style="--x:44%;--d:2s"></span>
+    </div>
+    <div class="door door-left" aria-hidden="true">
+      <div class="door-panel"><div class="door-window"></div></div>
+      <div class="door-panel-low">
+        <svg class="door-rosette" viewBox="0 0 48 48"><g filter="url(#embossDoor)"><use href="#rosette" width="48" height="48"/></g></svg>
+        <span class="stud" style="left:8px;top:8px"></span><span class="stud" style="right:8px;top:8px"></span>
+        <span class="stud" style="left:8px;bottom:8px"></span><span class="stud" style="right:8px;bottom:8px"></span>
+      </div>
+      <span class="door-knocker"><span class="knock-mount"></span><span class="knock-ring"></span></span>
+      <span class="seam-half"><span class="seam-medal"><span>T</span><i>✦</i><span class="cap-a">A</span></span></span>
+      <span class="door-shade"></span>
+    </div>
+    <div class="door door-right" aria-hidden="true">
+      <div class="door-panel"><div class="door-window"></div></div>
+      <div class="door-panel-low">
+        <svg class="door-rosette" viewBox="0 0 48 48"><g filter="url(#embossDoor)"><use href="#rosette" width="48" height="48"/></g></svg>
+        <span class="stud" style="left:8px;top:8px"></span><span class="stud" style="right:8px;top:8px"></span>
+        <span class="stud" style="left:8px;bottom:8px"></span><span class="stud" style="right:8px;bottom:8px"></span>
+      </div>
+      <span class="door-knocker"><span class="knock-mount"></span><span class="knock-ring"></span></span>
+      <span class="seam-half"><span class="seam-medal"><span>T</span><i>✦</i><span class="cap-a">A</span></span></span>
+      <span class="door-shade"></span>
+    </div>
+    <svg class="door-garland" viewBox="0 0 288 48" aria-hidden="true"><rect width="288" height="48" fill="url(#garland)"/></svg>
+    <div class="opening-card" id="card">
+      <p class="sd sd-heading foil" lang="sd" dir="rtl">دعوت نامو</p>
+      <p class="translation-line">An Invitation</p>
+      <svg class="monogram" viewBox="0 0 200 200"><use href="#monogram"/></svg>
+      <p class="eyebrow inviter-small">Mr &amp; Mrs<br>Jallal Hyder Shah Bukhari Syed</p>
+      <p class="eyebrow">invite you to the Valima of</p>
+      <h1 class="script foil">Tashkeen <span class="amp">&amp;</span> <span class="cap-a">A</span>nusha</h1>
+      <p class="sd sindhi-small foil" lang="sd" dir="rtl">تاشقين ۽ انوشا</p>
+      <p class="opening-date">29 · 12 · 2026</p>
+    </div>
+  </div>
+
   <div class="curtain" id="curtain"></div>
 </div>
 
 <script>
-// Turn the timing attributes into CSS animations, all measured from t = 0
-const FX = { rise: "in-rise .9s cubic-bezier(.2,.7,.2,1)", track: "in-track 1.2s cubic-bezier(.2,.7,.2,1)", scale: "in-scale 1.1s cubic-bezier(.2,.8,.2,1)",
-  fade: "in-fade 1s ease", draw: "in-draw .9s cubic-bezier(.4,0,.2,1)", write: "in-write 1.6s cubic-bezier(.45,.05,.35,1)" };
+// Every motion is a CSS animation measured from t = 0, so the renderer can set any moment exactly.
+const FX = { rise: "in-rise .9s cubic-bezier(.2,.7,.2,1)", scale: "in-scale 1s cubic-bezier(.2,.8,.2,1)", fade: "in-fade 1s ease",
+  track: "in-track 1.2s cubic-bezier(.2,.7,.2,1)", write: "in-write 1.6s cubic-bezier(.45,.05,.35,1)" };
+const anim = (el, list) => { el.style.animation = list.join(", "); };
 document.querySelectorAll(".scene").forEach((scene) => {
   const [start, end] = scene.dataset.scene.split(",").map(Number);
-  const cam = scene.querySelector(".cam");
-  if (cam) cam.style.animation = `push ${end - start + 1}s linear ${start}s both`;
-  if (end < 44) scene.style.animation = `scene-out .55s ease-in ${end - 0.3}s forwards`;
+  anim(scene, [`push ${end - start + 1}s linear ${start}s both`].concat(end < 47 ? [`scene-out .6s ease-in ${end - 0.35}s forwards`] : []));
   scene.querySelectorAll("[data-in]").forEach((el) => {
     const t = Number(el.dataset.in);
-    const list = [`${FX[el.dataset.fx || "rise"]} ${t}s both`];
-    if (el.classList.contains("foil")) list.push(`shimmer 6s ease-in-out ${t}s infinite`);
-    if (el.hasAttribute("data-glow")) list.push(`glow-pulse 2s ease-in-out ${t + 1}s infinite`);
-    if (el.classList.contains("rays")) list.push("spin 30s linear 0s infinite");
-    el.style.animation = list.join(", ");
+    const fx = el.dataset.fx || "rise";
+    if (fx === "write") el.classList.add("write");
+    const list = [`${FX[fx]} ${t}s both`];
+    if (el.classList.contains("foil")) list.push(`shimmer 7s ease-in-out ${t}s infinite`);
+    anim(el, list);
   });
-  scene.querySelectorAll("[data-kb]").forEach((img) => { img.style.animation = `kenburns ${end - start + 1}s cubic-bezier(.3,0,.4,1) ${start}s both`; });
-  scene.querySelectorAll("[data-ring]").forEach((c) => { c.style.animation = `draw-ring 1.4s cubic-bezier(.5,0,.3,1) ${start + 0.4}s both`; });
+  scene.querySelectorAll("[data-kb]").forEach((img) => anim(img, [`kenburns ${end - start + 1}s cubic-bezier(.3,0,.4,1) ${start}s both`]));
 });
-const at = (id, anim) => { document.getElementById(id).style.animation = anim; };
-at("flash", "flash 1.1s ease-out 3.45s both");
-// a soft sweep of light on every cut, on the bar lines of the music
-at("sweep", [7.5, 13.5, 19.5, 25.5, 29.5, 33.5, 37.5].map((t) => `sweep 1.1s ease-in-out ${t - 0.25}s both`).join(", "));
-at("curtain", "curtain-out 0.8s ease 0s both, curtain-in 1.4s ease 42.6s forwards");
+
+// The entrance, as on the site: the welcome card (already there on the first frame, the thumbnail) fades, the medallion splits, the doors swing open on the drop
+const OPEN = 3.0, SWING = "3.4s cubic-bezier(.42,.05,.2,1)";
+const $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+anim($("#card"), ["settle 2.4s cubic-bezier(.2,.6,.3,1) 0s both", "card-out .8s ease 2.4s forwards"]);
+$$(".seam-half").forEach((e) => anim(e, ["in-fade .6s ease 2.6s both"]));
+anim($(".door-left"), [`door-l ${SWING} ${OPEN}s both`]);
+anim($(".door-right"), [`door-r ${SWING} ${OPEN}s both`]);
+$$(".door-shade").forEach((e) => anim(e, [`in-fade ${SWING} ${OPEN}s both`]));
+$$(".knock-ring").forEach((e) => anim(e, [`knockSwing 2.6s ease-out ${OPEN}s both`]));
+anim($("#doorLight"), [`light-open ${SWING} ${OPEN}s both`]);
+$$(".speck").forEach((e) => anim(e, [`speckRise 3.4s ease-out ${OPEN + 0.5 + parseFloat(e.style.getPropertyValue("--d"))}s both`]));
+anim($(".door-garland"), ["garlandSway 6s ease-in-out infinite", `rise-away 1.2s ease ${OPEN + 0.4}s forwards`]);
+anim($("#inside"), [`inside-push 3.8s cubic-bezier(.25,.6,.2,1) ${OPEN}s both`]);
+anim($("#opening"), [`fade-out 1s ease ${OPEN + 1.3}s forwards`]);
+anim($("#curtain"), ["curtain-in 1.2s ease 45.6s forwards"]);
 </script>
 </body>
 </html>
